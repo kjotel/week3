@@ -4,7 +4,6 @@
     think hard about naming and structure, think about how your code communicates when run, think really hard about what is actually being asked of you.
 */
 
-
 /*
 1. Daily Temperature Analyzer
 
@@ -18,10 +17,33 @@
     Write a function that returns a human-readable sentence summarizing the week (e.g. “There were 2 cold days, 3 mild days, and 2 warm days.”).
 */
 
+const temperatures = JSON.parse(
+  `[${document.querySelector("#temperatures").value}]`,
+);
 
+function analyzeTemperatures(temperatures) {
+  const summary = {
+    coldDays: 0,
+    mildDays: 0,
+    warmDays: 0,
+  };
 
-const temperatures = JSON.parse(`[${document.querySelector("#temperatures").value}]`);
+  for (let i = 0; i < temperatures.length; i++) {
+    const temp = temperatures[i];
 
+    if (temp < 5) {
+      summary.coldDays++;
+    } else if (temp <= 20) {
+      summary.mildDays++;
+    } else {
+      summary.warmDays++;
+    }
+  }
+
+  return `There were ${summary.coldDays} cold days, ${summary.mildDays} mild days, and ${summary.warmDays} warm days.`;
+}
+
+console.log(analyzeTemperatures(temperatures));
 
 /*
 2. Describe a lectureroom
@@ -36,10 +58,40 @@ const temperatures = JSON.parse(`[${document.querySelector("#temperatures").valu
     Create an array containing several lectureroom objects.
     Write a function that returns a sentence describing each lectureroom in natural language.
 */
+const lectureRooms = [
+  {
+    name: "Room A",
+    numberOfStudents: 28,
+    hasProjector: true,
+    floor: 1,
+  },
+  {
+    name: "Room B",
+    numberOfStudents: 16,
+    hasProjector: false,
+    floor: 2,
+  },
+  {
+    name: "Auditorium",
+    numberOfStudents: 120,
+    hasProjector: true,
+    floor: 0,
+  },
+];
 
+function describeLectureRoom(room) {
+  const projectorText = room.hasProjector
+    ? "is equipped with a projector"
+    : "does not have a projector";
 
+  return `${room.name} is located on floor ${room.floor}, has space for ${room.numberOfStudents} students, and ${projectorText}.`;
+}
 
+console.log("\nLecture Room Descriptions");
 
+for (const room of lectureRooms) {
+  console.log(describeLectureRoom(room));
+}
 
 /*
 3. Survey Result Interpreter
