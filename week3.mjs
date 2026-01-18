@@ -108,3 +108,37 @@ for (const room of lectureRooms) {
 */
 
 const surveyData = JSON.parse(document.querySelector("#surveyData").value);
+
+function analyzeSurveyResults(data) {
+  const summary = {
+    positive: 0, // 4–5
+    neutral: 0, // 3
+    negative: 0, // 1–2
+  };
+
+  for (const questionAnswers of data) {
+    for (const answer of questionAnswers) {
+      const value = Math.abs(answer);
+
+      if (value >= 4) {
+        summary.positive++;
+      } else if (value === 3) {
+        summary.neutral++;
+      } else if (value <= 2) {
+        summary.negative++;
+      }
+    }
+  }
+
+  return summary;
+}
+
+function interpretSurveyResults(summary) {
+  return `The survey received ${summary.positive} positive responses, ${summary.neutral} neutral responses, and ${summary.negative} negative responses.`;
+}
+
+const surveySummary = analyzeSurveyResults(surveyData);
+const surveyMessage = interpretSurveyResults(surveySummary);
+
+console.log("\nSurvey Result Interpretation");
+console.log(surveyMessage);
